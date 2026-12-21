@@ -58,6 +58,8 @@ input:focus{outline:none;border-color:var(--teal2)}
 .tmeta{display:flex;justify-content:center;gap:18px;margin-top:16px;flex-wrap:wrap}
 .tmeta div{font-size:13px;color:var(--muted)}
 .tmeta b{display:block;color:var(--ink);font-size:15px;margin-top:2px}
+.real{display:block;text-decoration:none;margin-top:18px;background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;border-radius:15px;padding:14px 16px;font-weight:700;font-size:16px;box-shadow:0 6px 16px rgba(13,148,136,.22)}
+.real span{display:block;font-weight:400;font-size:11.5px;opacity:.85;margin-top:3px;line-height:1.5}
 .ghost{background:transparent;border:1.5px solid var(--teal);color:var(--teal);border-radius:13px;padding:11px 16px;font-family:inherit;font-size:14px;font-weight:600;margin-top:16px;cursor:pointer}
 /* queue board */
 .board{display:none}
@@ -124,7 +126,11 @@ footer{padding:24px 0 40px;text-align:center;color:var(--muted);font-size:11.5px
         <div>الميعاد <b id="tTime">—</b></div>
         <div>الانتظار <b id="tWait">—</b></div>
       </div>
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <a class="real" href="https://dory-health-os.vercel.app/clinic-appointment-booking-system" target="_blank" rel="noopener">
+        شوف النظام الحقيقي
+        <span>حجز بيوصل للاستقبال · تأكيد للمريض · ترتيب دور تلقائي</span>
+      </a>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px">
         <button class="ghost" id="goQueue">شوف شاشة الانتظار</button>
         <button class="ghost" id="againBtn">حجز تاني</button>
       </div>
