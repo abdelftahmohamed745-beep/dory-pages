@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>حلاقة النخبة | قص وحلاقة · حلاقة ذقن</title>
+<meta name="description" content="حلاقة النخبة — قص وحلاقة · حلاقة ذقن · الدقي، الجيزة"/>
+<meta name="robots" content="noindex, nofollow"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Almarai:wght@400;700;800&display=swap"/>
+<style>
+:root{
+  --sand:#12120c; --sand2:#1c1c14; --ink:#f3efe4; --olive:#1e1e15; --olive2:#2f2f22;
+  --terra:#e0c179; --gold:#d9b45a; --muted:#a9a294; --line:#34332a; --head:#f7f1e6;
+  --heading:#e9d9a6; --chipbg:#1c1c14; --chipon:#d9b45a; --chipontext:#12120c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:Almarai,system-ui,sans-serif;font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1 0 auto}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+.top{background:var(--olive);color:var(--head);padding:26px 0 22px;position:relative;overflow:hidden}
+.top:before{content:"";position:absolute;inset:0;background:
+  radial-gradient(120% 90% at 100% 0%, #d9b45a59 0%, transparent 55%),
+  radial-gradient(90% 80% at 0% 100%, #e0c17947 0%, transparent 60%);}
+.top .wrap{position:relative}
+.brandrow{display:flex;align-items:center;gap:12px}
+.mark{width:44px;height:44px;flex:0 0 auto;border-radius:50%;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.30);display:flex;align-items:center;justify-content:center}
+.name{font-family:Amiri,serif;font-size:34px;line-height:1;font-weight:700;letter-spacing:.5px}
+.name span{color:var(--gold)}
+.tag{font-size:13px;color:var(--head);opacity:.78;margin-top:6px;letter-spacing:.3px}
+.status{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:12.5px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 12px;color:var(--head)}
+.dot{width:7px;height:7px;border-radius:50%;background:#8fbf6a;box-shadow:0 0 0 3px rgba(143,191,106,.25)}
+.chips{position:sticky;top:0;z-index:9;background:var(--sand);border-bottom:1px solid var(--line)}
+.chips .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;font-size:13.5px;font-weight:700;color:var(--heading);text-decoration:none;border:1px solid var(--line);background:var(--chipbg);border-radius:999px;padding:7px 14px}
+.chip.on{background:var(--chipon);color:var(--chipontext);border-color:var(--chipon)}
+.intro{padding:22px 0 6px;color:var(--muted);font-size:14.5px}
+section{padding:20px 0 6px}
+.sechead{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.sechead h2{font-family:Amiri,serif;font-size:26px;margin:0;font-weight:700;color:var(--heading);white-space:nowrap}
+.rule{flex:1;height:1px;background:var(--line)}
+.count{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:var(--chipbg)}
+.item{display:flex;align-items:baseline;gap:8px;padding:11px 0;border-bottom:1px dotted var(--line)}
+.item:last-child{border-bottom:0}
+.item .n{font-weight:700;font-size:16.5px;color:var(--ink)}
+.item .d{display:block;font-size:13px;color:var(--muted);line-height:1.6;margin-top:1px}
+.badge{display:inline-block;font-size:10.5px;font-weight:800;color:#e0c179;background:#e0c17922;border-radius:6px;padding:1px 7px;margin-inline-start:6px;vertical-align:middle}
+.lead{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px);min-width:14px}
+.item .p{flex:0 0 auto;font-weight:800;font-size:16.5px;color:var(--terra);font-variant-numeric:tabular-nums}
+.item .p small{font-size:11px;font-weight:400;color:var(--muted);margin-inline-start:3px}
+body.sparse .item{padding:16px 0}
+body.sparse .item .n{font-size:18.5px}
+body.sparse .item .d{font-size:13.5px}
+body.sparse .item .p{font-size:22px}
+body.sparse .item .p small{font-size:12.5px}
+body.sparse .sechead h2{font-size:28px}
+.order{margin:26px 0 8px;background:var(--sand2);border:1px solid var(--line);border-radius:18px;padding:18px}
+.order h3{font-family:Amiri,serif;font-size:22px;margin:0 0 4px;color:var(--heading)}
+.order p{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:17px;padding:15px 18px;border-radius:14px;background:#1f8a4c;color:#fff}
+.btn.ghost{background:transparent;color:var(--heading);border:1px solid var(--olive2);margin-top:10px;font-size:15px;padding:12px}
+footer{margin-top:22px;padding:20px 0 calc(104px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;text-align:center}
+footer b{color:var(--ink);font-family:Amiri,serif;font-size:15px}
+.note{margin-top:10px;font-size:12px;color:var(--muted);opacity:.85;line-height:1.7}
+.bar{position:fixed;inset-inline:0;bottom:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:var(--sand);border-top:1px solid var(--line)}
+.bar a{display:block;max-width:644px;margin:0 auto;text-align:center;background:#1f8a4c;color:#fff;font-weight:800;text-decoration:none;padding:14px;border-radius:14px;font-size:16.5px}
+@media(min-width:620px){.name{font-size:40px}}
+</style>
+</head>
+<body class="sparse">
+
+<div class="top">
+  <div class="wrap">
+    <div class="brandrow">
+      <div class="mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d9b45a" stroke-width="1.6" stroke-linecap="round">
+          <path d="M12 21V9"/><path d="M12 9c0-3 2-5 5-5 0 3-2 5-5 5z"/><path d="M12 9c0-3-2-5-5-5 0 3 2 5 5 5z"/><path d="M12 14c0-2.5 1.8-4 4.5-4 0 2.5-1.8 4-4.5 4z"/><path d="M12 14c0-2.5-1.8-4-4.5-4 0 2.5 1.8 4 4.5 4z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="name">حلاقة النخبة</div>
+        <div class="tag">قص وحلاقة · حلاقة ذقن</div>
+      </div>
+    </div>
+    <div class="status"><span class="dot"></span> السبت – الخميس: ١٠ ص – ١١ م · الجمعة مقفول</div>
+  </div>
+</div>
+
+<nav class="chips">
+  <div class="wrap">
+    <a class="chip on" href="#s1">قص وتصفيف</a>
+    <a class="chip" href="#s2">حلاقة</a>
+    <a class="chip" href="#s3">عناية</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  
+
+  <section id="s1">
+    <div class="sechead"><h2>قص وتصفيف</h2><span class="rule"></span><span class="count">٢ خدمات</span></div>
+    <div class="item"><span class="t"><span class="n">قص شعر<span class="badge">الأكثر طلبًا</span></span><span class="d">مع غسيل وتصفيف</span></span><span class="lead"></span><span class="p">١٢٠<small>ج</small></span></div>
+    <div class="item"><span class="t"><span class="n">قص أطفال</span><span class="d">لأقل من ١٢ سنة</span></span><span class="lead"></span><span class="p">٨٠<small>ج</small></span></div>
+  </section>
+
+  <section id="s2">
+    <div class="sechead"><h2>حلاقة</h2><span class="rule"></span><span class="count">٢ خدمات</span></div>
+    <div class="item"><span class="t"><span class="n">حلاقة ذقن بالموس</span><span class="d">مع كمادات ساخنة</span></span><span class="lead"></span><span class="p">٧٠<small>ج</small></span></div>
+    <div class="item"><span class="t"><span class="n">تحديد وتشذيب</span><span class="d">تحديد دقيق للحية</span></span><span class="lead"></span><span class="p">٥٠<small>ج</small></span></div>
+  </section>
+
+  <section id="s3">
+    <div class="sechead"><h2>عناية</h2><span class="rule"></span><span class="count">٢ خدمات</span></div>
+    <div class="item"><span class="t"><span class="n">تنظيف بشرة</span><span class="d">ماسك ومرطب</span></span><span class="lead"></span><span class="p">١٥٠<small>ج</small></span></div>
+    <div class="item"><span class="t"><span class="n">حمام زيت للشعر</span><span class="d">مع مساج</span></span><span class="lead"></span><span class="p">١٠٠<small>ج</small></span></div>
+  </section>
+
+  <div class="order">
+    <h3>احجز ميعادك</h3>
+    <p>ابعتلنا على واتساب ونحددلك أقرب ميعاد. · الدقي، الجيزة</p>
+    <a class="btn" href="https://wa.me/201000000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%B5%D9%81%D8%AD%D8%AA%D9%83%D9%85%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AD%D9%84%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%86%D8%AE%D8%A8%D8%A9" rel="noopener">كلمنا على واتساب</a>
+    
+  </div>
+
+  <footer>
+    <b>حلاقة النخبة</b> · الدقي، الجيزة
+    <div class="note">السبت – الخميس: ١٠ ص – ١١ م · الجمعة مقفول</div>
+  </footer>
+</main>
+
+<div class="bar"><a href="https://wa.me/201000000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%B5%D9%81%D8%AD%D8%AA%D9%83%D9%85%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AD%D9%84%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%86%D8%AE%D8%A8%D8%A9" rel="noopener">كلمنا على واتساب</a></div>
+
+<script>
+(function(){
+  var chips=document.querySelectorAll('.chip');
+  var secs=[].slice.call(document.querySelectorAll('section[id]'));
+  if(!secs.length)return;
+  function mark(){
+    var y=window.scrollY+140,cur=secs[0];
+    secs.forEach(function(s){ if(s.offsetTop<=y) cur=s; });
+    chips.forEach(function(c){ c.classList.toggle('on', c.getAttribute('href')==='#'+cur.id); });
+  }
+  window.addEventListener('scroll',mark,{passive:true}); mark();
+})();
+</script>
+</body></html>
