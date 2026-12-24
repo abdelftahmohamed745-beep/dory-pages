@@ -90,6 +90,15 @@ input:focus{outline:none;border-color:var(--teal2)}
 .wl .s{color:var(--muted);font-size:12.5px}
 .you{background:var(--tealsoft);border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:12px;color:var(--teal);font-weight:600}
 .empty{color:var(--muted);font-size:13.5px;text-align:center;padding:14px 0}
+
+/* trial request */
+.trialLead{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+.trialForm{margin-top:4px}
+.trialForm label{display:block;font-size:12.5px;font-weight:600;color:var(--teal);margin:12px 0 6px}
+.trialForm .opt{font-weight:400;color:var(--muted)}
+.trialErr{color:var(--warn);font-size:12.5px;margin:8px 0 0;display:none}
+.trialDone{display:none;background:var(--tealsoft);border:1.5px solid var(--mint);color:var(--teal);border-radius:14px;padding:16px;text-align:center;font-weight:700;margin-top:6px}
+.trialDone span{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:6px}
 footer{padding:24px 0 40px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.8}
 @media(min-width:520px){h1{font-size:25px}.tnum{font-size:74px}}
 </style>
@@ -196,6 +205,26 @@ footer{padding:24px 0 40px;text-align:center;color:var(--muted);font-size:11.5px
       <div class="you" id="youBox" style="display:none"></div>
     </div>
     <div class="hint" style="text-align:center">الأرقام بتتحرك كل ما دكتور يخلّص حالة.</div>
+  </section>
+
+
+  <section class="card" id="trial">
+    <div class="step"><span class="num">★</span> عايز النظام ده في عيادتك؟</div>
+    <p class="trialLead">سيب بياناتك وهنكلمك نجهّز لك نسخة تجريبية على عيادتك — مجانًا، ومن غير كارت.</p>
+    <button class="cta" id="trialBtn">اطلب تجربة على عيادتك</button>
+    <form class="trialForm" id="trialForm" novalidate style="display:none">
+      <label for="tClinic">اسم العيادة</label>
+      <input id="tClinic" type="text" autocomplete="organization" placeholder="مثال: عيادة بسمة للأسنان"/>
+      <label for="tDoctor">اسم الدكتور</label>
+      <input id="tDoctor" type="text" autocomplete="name" placeholder="د. ..."/>
+      <label for="tPhone">رقم الموبايل</label>
+      <input id="tPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"/>
+      <label for="tDocs">كام دكتور في العيادة؟ <span class="opt">(اختياري)</span></label>
+      <input id="tDocs" type="text" inputmode="numeric" placeholder="مثال: ٣"/>
+      <button class="cta" type="submit" id="trialSend">ابعت الطلب</button>
+      <p class="trialErr" id="trialErr"></p>
+    </form>
+    <div class="trialDone" id="trialDone">وصلنا طلبك، هنكلمك.<span>هنرجع لك على نفس الرقم في أقرب وقت.</span></div>
   </section>
 
   <footer>
@@ -335,5 +364,37 @@ footer{padding:24px 0 40px;text-align:center;color:var(--muted);font-size:11.5px
 
   renderSvc(); renderTimes(); renderQueue();
 })();
+
+  // طلب تجربة
+  (function(){
+    var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfR17pcyf8q3PP7r66eAIEbAxg3kL_vD1l_X7z4f6IBD_HliA/formResponse';
+    var E = { phone:'entry.1366526044', docs:'entry.508488987', clinic:'entry.29286582', doctor:'entry.434616153' };
+    var btn = document.getElementById('trialBtn');
+    var form = document.getElementById('trialForm');
+    var done = document.getElementById('trialDone');
+    var err = document.getElementById('trialErr');
+    var send = document.getElementById('trialSend');
+    if(!btn) return;
+    btn.onclick = function(){ btn.style.display='none'; form.style.display='block'; document.getElementById('tClinic').focus(); };
+    form.onsubmit = function(ev){
+      ev.preventDefault();
+      err.style.display='none';
+      var clinic = document.getElementById('tClinic').value.trim();
+      var doctor = document.getElementById('tDoctor').value.trim();
+      var phone = document.getElementById('tPhone').value.replace(/[^0-9]/g,'');
+      var docs = document.getElementById('tDocs').value.trim();
+      if(clinic.length < 2){ return fail('اكتب اسم العيادة.'); }
+      if(doctor.length < 2){ return fail('اكتب اسم الدكتور.'); }
+      if(!/^01[0-9]{9}$/.test(phone)){ return fail('رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ 01.'); }
+      send.disabled = true; send.textContent = 'بنبعت...';
+      var body = new URLSearchParams();
+      body.append(E.clinic, clinic); body.append(E.doctor, doctor);
+      body.append(E.phone, phone); body.append(E.docs, docs);
+      fetch(FORM, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: body.toString()})
+        .then(function(){ form.style.display='none'; done.style.display='block'; })
+        .catch(function(){ send.disabled=false; send.textContent='ابعت الطلب'; fail('النت قطع. جرّب تاني.'); });
+    };
+    function fail(m){ err.textContent = m; err.style.display='block'; }
+  })();
 </script>
 </body></html>
