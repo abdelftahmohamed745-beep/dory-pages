@@ -102,6 +102,14 @@ input:focus{outline:none;border-color:var(--teal2)}
 .trialDone span{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:6px}
 footer{padding:24px 0 40px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.8}
 @media(min-width:520px){h1{font-size:25px}.tnum{font-size:74px}}
+/* pricing */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plan{border:1.5px solid var(--line);border-radius:14px;padding:12px 10px;background:#fbfefe;text-align:center}
+.plan.pro{border-color:var(--teal);background:var(--tealsoft)}
+.planName{font-weight:700;color:var(--teal);font-size:13.5px}
+.planPrice{font-size:23px;font-weight:700;margin-top:3px;letter-spacing:.3px}
+.planPrice span{font-size:11.5px;font-weight:500;color:var(--muted);letter-spacing:0}
+.planAlt{font-size:11.5px;color:var(--muted);margin-top:2px}
 </style>
 </head>
 <body>
@@ -227,6 +235,23 @@ footer{padding:24px 0 40px;text-align:center;color:var(--muted);font-size:11.5px
     </form>
     <p class="trialNote">البيانات دي بتتستخدم للرد عليك بخصوص التجربة بس.</p>
     <div class="trialDone" id="trialDone">وصلنا طلبك، هنكلمك.<span>هنرجع لك على نفس الرقم في أقرب وقت.</span></div>
+  </section>
+
+  <section class="card" id="pricing">
+    <div class="step"><span class="num">★</span> الأسعار</div>
+    <div class="plans">
+      <div class="plan">
+        <div class="planName">العادية</div>
+        <div class="planPrice">٢٠٠ <span>جنيه / شهر</span></div>
+        <div class="planAlt">أو ١٥٠٠ جنيه في السنة</div>
+      </div>
+      <div class="plan pro">
+        <div class="planName">Pro</div>
+        <div class="planPrice">٤٠٠ <span>جنيه / شهر</span></div>
+        <div class="planAlt">أو ٣٠٠٠ جنيه في السنة</div>
+      </div>
+    </div>
+    <p class="trialNote">تجربة ٧ أيام بكل الميزات ومن غير بطاقة.</p>
   </section>
 
   <footer>
